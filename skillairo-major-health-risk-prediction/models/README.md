@@ -1,31 +1,47 @@
-# Major project model artifact
+# Major Project — Model Artifact
 
-## Expected final artifact
+## Published final model
 
-The current notebook's final save cell exports the tuned preprocessing + Logistic Regression pipeline as:
+The final preprocessing-and-classification pipeline is included in this folder:
+
+`final_heart_pipeline.joblib`
+
+The serialized artifact is 4,954 bytes. Its metadata identifies:
+
+- Estimator: Logistic Regression
+- Class weighting: `balanced`
+- Regularization parameter: `C=1` (default Logistic Regression value)
+- Recorded scikit-learn version: `1.6.1`
+
+These settings are consistent with the selected final tuned model described in the project README, notebook, report, and `results/final_tuned_metrics.csv`.
+
+## Loading and compatibility
+
+Install the project dependencies from the Major project's `requirements.txt`, which pins scikit-learn to 1.6.1. Then load the artifact with Joblib:
+
+```python
+import joblib
+
+model = joblib.load("models/final_heart_pipeline.joblib")
+```
+
+The available inspection runtime used scikit-learn 1.8.0, whereas the artifact metadata identifies version 1.6.1. Loading was not successfully verified in that different runtime. Re-test in the pinned environment before relying on the artifact. Joblib uses Python pickle serialization; only load model files from trusted sources.
+
+## Regenerating the artifact
+
+The Major project notebook contains the final training and export workflow. Run the notebook from top to bottom, then run its final save cell to generate:
 
 `Major_Project_Heart/final_models/final_heart_pipeline.joblib`
 
-The selected model in the report is Logistic Regression with `class_weight=balanced` and `C=1`.
+The generated file can be copied into this repository folder when a new model version is intentionally released.
 
-## Uploaded file reviewed: `heart_prediction_pipeline.joblib`
+## Related files
 
-A file with this name was supplied separately. Its pickle metadata identifies scikit-learn 1.6.1 and a Logistic Regression estimator with `class_weight=None`. It therefore does not match the final tuned model described in the report. It also could not be loaded in the available scikit-learn 1.8.0 runtime because the private class `_RemainderColsList` is no longer available. For these reasons it is intentionally **not published as the final model artifact**.
+- [Major project notebook](../notebooks/Health_Risk_Prediction_System.ipynb)
+- [Major project README](../README.md)
+- [Final tuned metrics](../results/final_tuned_metrics.csv)
+- [Major project report](../reports/Health_Risk_Prediction_Report.md)
 
-## How to export the correct model
+## Intended use
 
-In the latest Google Colab notebook, run the final model-training and save cells (including the cell that creates `final_heart_model`). Then run:
-
-```python
-import os
-import joblib
-from google.colab import files
-
-output_path = "/content/final_heart_pipeline.joblib"
-joblib.dump(final_heart_model, output_path)
-files.download(output_path)
-```
-
-Upload the resulting `final_heart_pipeline.joblib` into this `models/` folder. Keep the scikit-learn version at 1.6.1 when loading the artifact, matching the recorded training environment.
-
-**Compatibility and safety:** Joblib uses Python pickle serialization. Only load model files from trusted sources. A successful file upload does not by itself guarantee that the serialized model is compatible with another Python/scikit-learn version.
+This model is provided for educational and reproducibility purposes only. It is not a clinically validated medical device and must not be used for diagnosis, screening, triage, treatment, or medical decision-making.
