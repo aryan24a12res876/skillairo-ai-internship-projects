@@ -1,0 +1,4 @@
+Model,Best_CV_F1,Best_Parameters
+Logistic Regression,0.836544,"{'classifier__class_weight': 'balanced', 'classifier__C': 1}"
+KNN,0.830585,"{'classifier__weights': 'distance', ...}"
+RBF SVM,0.827048,"{'classifier__gamma': 0.01, ...}"
