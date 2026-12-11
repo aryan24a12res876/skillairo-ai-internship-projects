@@ -2,32 +2,34 @@
 
 **Author:** Aryan Rathour  
 **Domain:** Artificial Intelligence and Machine Learning  
-**Program:** SkillAiro Training & Internship — October 2026 Batch
+**Programme:** SkillAiro Training & Internship — October 2026 Batch  
+**Institution:** Indian Institute of Technology Patna
 
-This repository documents two educational machine-learning projects:
+This public repository contains two educational machine-learning projects developed using Google Colab and Python.
 
-## 1. SMS Spam Message Classification
-- Dataset: SMS Spam Collection (5,572 original rows)
-- Exact duplicate copies removed: 414
-- Working dataset: 5,158 unique labelled messages
-- Models compared: Multinomial Naive Bayes, Logistic Regression, Linear SVM
+## Projects
+
+### 1. SMS Spam Message Classification
+- Notebook: [Spam_Message_Classification.ipynb](skillairo-minor-spam-classification/notebooks/Spam_Message_Classification.ipynb)
+- Report (Markdown companion): [SMS_Spam_Classification_Report.md](skillairo-minor-spam-classification/reports/SMS_Spam_Classification_Report.md)
+- Results: [model comparison](skillairo-minor-spam-classification/results/model_comparison.csv) · [confusion matrix](skillairo-minor-spam-classification/results/confusion_matrix.csv)
 - Best recorded model: Linear SVM
-- Held-out test accuracy: 98.55%
-- Spam precision: 98.29% | Spam recall: 89.84% | Spam F1: 93.88%
+- Test accuracy: 98.55%; spam precision: 98.29%; recall: 89.84%; F1: 93.88%.
 
-## 2. Health Risk Prediction System
-- Dataset: UCI Cleveland Heart Disease dataset (303 records)
-- Models: Logistic Regression, Decision Tree, Random Forest, RBF SVM, Extra Trees, KNN
-- Selected tuned model: Logistic Regression
-- Held-out test accuracy: 86.89%
-- Precision: 81.25% | Recall: 92.86% | F1: 86.67% | ROC-AUC: 0.9665
+### 2. Health Risk Prediction System
+- Notebook: [Health_Risk_Prediction_System.ipynb](skillairo-major-health-risk-prediction/notebooks/Health_Risk_Prediction_System.ipynb)
+- Report (Markdown companion): [Health_Risk_Prediction_Report.md](skillairo-major-health-risk-prediction/reports/Health_Risk_Prediction_Report.md)
+- Results: [baseline comparison](skillairo-major-health-risk-prediction/results/baseline_model_comparison.csv) · [repeated CV comparison](skillairo-major-health-risk-prediction/results/advanced_model_comparison.csv) · [final metrics](skillairo-major-health-risk-prediction/results/final_tuned_metrics.csv)
+- Final tuned model: Logistic Regression
+- Test accuracy: 86.89%; precision: 81.25%; recall: 92.86%; F1: 86.67%; ROC-AUC: 0.9665.
 
-## Repository layout
-- `skillairo-minor-spam-classification/` — SMS classification project
-- `skillairo-major-health-risk-prediction/` — health-risk prediction project
+## Public release notes
 
-## Important notes
-- Results are specific to the datasets and evaluation procedures documented in each report.
-- The health-risk model is an educational prototype, **not a medical diagnostic tool**.
-- The repository should not be interpreted as an endorsement by SkillAiro, IIT Ranchi, IIM Ranchi, IIT Patna, or any other institution.
-- Dataset files are not redistributed here; consult the linked original dataset sources in each project README.
+- Notebook outputs and runtime metadata were cleared from the public copies. Run notebooks from top to bottom to reproduce the workflow.
+- Report text is provided as Markdown companions. Designed PDF files, figure image files, and binary Joblib model exports are **not included in this repository at present**.
+- The Minor notebook requires the SMS Spam Collection CSV to be uploaded in Colab. The Major notebook downloads the UCI Cleveland processed dataset from the UCI repository.
+- The recorded results are specific to the documented dataset and split. They do not guarantee future performance.
+
+## Responsible use
+
+The Major Project is an educational classification prototype only. It is not a medical diagnostic, screening, triage, or treatment tool. Neither project is endorsed by SkillAiro, IIT Ranchi, IIM Ranchi, IIT Patna, or any other institution; institutional names identify the student's academic affiliation or the programme context only.
