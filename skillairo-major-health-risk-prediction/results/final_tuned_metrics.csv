@@ -1,0 +1,2 @@
+Selected_Model,Best_Parameters,Tuned_CV_F1,Test_Accuracy,Test_Precision,Test_Recall,Test_F1,Specificity,ROC_AUC,TN,FP,FN,TP
+Logistic Regression,"{'classifier__class_weight': 'balanced', 'classifier__C': 1}",0.8365444245676803,0.8689,0.8125,0.9286,0.8667,0.8182,0.9665,27,6,2,26
