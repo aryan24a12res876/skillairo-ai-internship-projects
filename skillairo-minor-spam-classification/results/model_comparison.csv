@@ -1,0 +1,4 @@
+Model,CV_F1_Mean,CV_F1_Std,Test_Accuracy,Spam_Precision,Spam_Recall,Spam_F1
+Linear SVM,0.93349,0.014327,0.985465,0.982906,0.898438,0.938776
+Logistic Regression,0.797632,0.024063,0.96124,0.988889,0.695312,0.816514
+Multinomial Naive Bayes,0.79296,0.022762,0.963178,1.0,0.703125,0.825688
